@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Partner Portal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --vp:#6B5EFF;--vp2:#8B7FFF;--vp3:#4A3FCC;--vp-bg:#F0EFFF;--vp-bg2:#E8E6FF;
+  --navy:#1E1B4B;--navy2:#312E81;
+  --teal:#00BFA5;--teal2:#00897B;--teal-bg:#E0F7F4;
+  --amber:#FF9800;--amber-bg:#FFF3E0;
+  --coral:#F43F5E;--coral-bg:#FFF0F3;
+  --mint:#10B981;--mint-bg:#ECFDF5;
+  --sky:#0EA5E9;--sky-bg:#F0F9FF;
+  --pink:#EC4899;--pink-bg:#FDF2F8;
+  --gold:#EAB308;--gold-bg:#FEFCE8;
+  --gray:#6B7280;--gray2:#9CA3AF;--gray-bg:#F9FAFB;--gray-bd:#E5E7EB;
+  --white:#FFF;
+  --sidebar:240px;
+  --hdr:60px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Nunito Sans','Nunito',system-ui,sans-serif;font-size:14px;color:var(--navy);background:var(--vp-bg)}
+
+/* ═══ LOGIN SCREEN ═══ */
+#login-screen{
+  position:fixed;inset:0;z-index:999;
+  background:var(--vp);
+  display:flex;align-items:center;justify-content:center;
+}
+.login-box{
+  background:white;border-radius:28px;padding:48px 40px;width:400px;
+  box-shadow:0 32px 80px rgba(107,94,255,.3);
+}
+.login-logo{font-family:'Nunito',sans-serif;font-size:36px;font-weight:900;color:var(--vp);letter-spacing:-1px;text-align:center;margin-bottom:4px}
+.login-logo span{display:block;font-size:11px;font-weight:700;color:var(--gray);letter-spacing:.2em;text-transform:uppercase;margin-top:2px}
+.login-sub{font-size:13px;color:var(--gray);text-align:center;margin-bottom:32px}
+.form-group{margin-bottom:18px}
+.form-label{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;display:block;letter-spacing:.04em}
+.form-input{
+  width:100%;padding:12px 16px;border:1.5px solid var(--gray-bd);
+  border-radius:12px;font-size:14px;font-family:inherit;color:var(--navy);
+  background:var(--gray-bg);transition:all .2s;outline:none;
+}
+.form-input:focus{border-color:var(--vp);background:white;box-shadow:0 0 0 3px rgba(107,94,255,.12)}
+.btn-login{
+  width:100%;padding:14px;background:var(--vp);color:white;
+  border:none;border-radius:12px;font-size:15px;font-weight:800;
+  font-family:inherit;cursor:pointer;transition:all .2s;
+}
+.btn-login:hover{background:var(--vp3);transform:translateY(-1px)}
+.login-footer{font-size:12px;color:var(--gray2);text-align:center;margin-top:20px}
+.login-footer a{color:var(--vp);text-decoration:none;font-weight:700}
+
+/* ═══ APP SHELL ═══ */
+#app{display:none;height:100%}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;left:0;top:0;bottom:0;width:var(--sidebar);
+  background:var(--navy);z-index:50;
+  display:flex;flex-direction:column;
+  transition:transform .3s;
+}
+.sidebar-logo{
+  padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.08);
+  font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:white;
+}
+.sidebar-logo span{display:block;font-size:10px;font-weight:600;color:rgba(255,255,255,.4);letter-spacing:.15em;text-transform:uppercase;margin-top:2px}
+.sidebar-client{
+  padding:14px 16px;margin:12px;background:rgba(255,255,255,.06);
+  border-radius:12px;display:flex;align-items:center;gap:10px;
+}
+.client-avatar{width:36px;height:36px;border-radius:10px;background:var(--vp);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:white;font-family:'Nunito',sans-serif;flex-shrink:0}
+.client-name{font-size:12px;font-weight:700;color:white;line-height:1.3}
+.client-plan{font-size:10px;color:rgba(255,255,255,.45);font-weight:600}
+.sidebar-nav{flex:1;padding:8px 10px;overflow-y:auto}
+.nav-section-label{font-size:9px;font-weight:800;color:rgba(255,255,255,.3);letter-spacing:.15em;text-transform:uppercase;padding:12px 10px 6px}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;
+  border-radius:10px;cursor:pointer;transition:all .18s;
+  color:rgba(255,255,255,.55);font-size:13px;font-weight:600;
+  margin-bottom:2px;
+}
+.nav-item:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.85)}
+.nav-item.active{background:var(--vp);color:white}
+.nav-icon{width:18px;height:18px;flex-shrink:0;opacity:.7}
+.nav-item.active .nav-icon{opacity:1}
+.nav-badge{margin-left:auto;background:var(--coral);color:white;font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px}
+.sidebar-bottom{padding:12px;border-top:1px solid rgba(255,255,255,.08)}
+.btn-logout{width:100%;padding:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:rgba(255,255,255,.5);font-size:12px;font-weight:700;font-family:inherit;cursor:pointer;transition:all .2s}
+.btn-logout:hover{background:rgba(255,255,255,.12);color:white}
+
+/* MAIN */
+.main{margin-left:var(--sidebar);min-height:100vh;display:flex;flex-direction:column}
+.topbar{
+  height:var(--hdr);background:white;border-bottom:1px solid var(--gray-bd);
+  display:flex;align-items:center;padding:0 28px;gap:16px;
+  position:sticky;top:0;z-index:40;
+}
+.topbar-title{font-size:16px;font-weight:800;color:var(--navy);flex:1}
+.topbar-actions{display:flex;align-items:center;gap:10px}
+.topbar-btn{
+  padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;
+  font-family:inherit;cursor:pointer;border:1.5px solid var(--gray-bd);
+  background:white;color:var(--navy);transition:all .18s;display:flex;align-items:center;gap:6px;
+}
+.topbar-btn:hover{border-color:var(--vp);color:var(--vp);background:var(--vp-bg)}
+.topbar-btn.primary{background:var(--vp);color:white;border-color:var(--vp)}
+.topbar-btn.primary:hover{background:var(--vp3)}
+.notif-bell{position:relative;width:36px;height:36px;border-radius:10px;background:var(--gray-bg);border:1px solid var(--gray-bd);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.notif-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--coral);border:2px solid white}
+
+.content{flex:1;padding:28px;overflow-y:auto}
+.page-section{display:none}
+.page-section.active{display:block}
+
+/* ═══ COMPONENTS ═══ */
+.card{background:white;border-radius:18px;padding:20px 22px;border:1px solid var(--gray-bd)}
+.card-sm{background:white;border-radius:14px;padding:16px 18px;border:1px solid var(--gray-bd)}
+.card-title{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.card-sub{font-size:12px;color:var(--gray)}
+.sec-label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--vp);margin-bottom:6px}
+.sec-title{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--navy);margin-bottom:4px}
+.sec-sub{font-size:13px;color:var(--gray);margin-bottom:20px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:16px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.pill-vp{background:var(--vp-bg2);color:var(--vp)}
+.pill-teal{background:var(--teal-bg);color:var(--teal2)}
+.pill-mint{background:var(--mint-bg);color:#065F46}
+.pill-amber{background:var(--amber-bg);color:#B45309}
+.pill-coral{background:var(--coral-bg);color:#BE123C}
+.pill-sky{background:var(--sky-bg);color:#0369A1}
+.pill-pink{background:var(--pink-bg);color:#9D174D}
+
+/* STAT CARDS */
+.stat-card{background:white;border-radius:16px;padding:18px;border:1px solid var(--gray-bd)}
+.stat-val{font-family:'Nunito',sans-serif;font-size:28px;font-weight:900;color:var(--navy);line-height:1}
+.stat-lbl{font-size:12px;color:var(--gray);margin-top:4px;font-weight:600}
+.stat-delta{font-size:11px;font-weight:700;margin-top:6px}
+.delta-up{color:var(--mint)}
+.delta-down{color:var(--coral)}
+
+/* PROGRESS BAR */
+.prog-wrap{height:8px;background:var(--gray-bg);border-radius:4px;overflow:hidden}
+.prog-bar{height:100%;border-radius:4px;transition:width .6s ease}
+
+/* FORM ELEMENTS */
+.f-group{margin-bottom:16px}
+.f-label{font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;display:block}
+.f-input{width:100%;padding:11px 14px;border:1.5px solid var(--gray-bd);border-radius:10px;font-size:13px;font-family:inherit;color:var(--navy);background:var(--gray-bg);transition:all .2s;outline:none}
+.f-input:focus{border-color:var(--vp);background:white;box-shadow:0 0 0 3px rgba(107,94,255,.1)}
+.f-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.f-textarea{resize:vertical;min-height:100px}
+.btn{padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;border:1.5px solid transparent;transition:all .18s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:var(--vp);color:white;border-color:var(--vp)}
+.btn-primary:hover{background:var(--vp3)}
+.btn-outline{background:white;color:var(--vp);border-color:var(--vp)}
+.btn-outline:hover{background:var(--vp-bg)}
+.btn-ghost{background:var(--gray-bg);color:var(--navy);border-color:var(--gray-bd)}
+.btn-ghost:hover{border-color:var(--vp);color:var(--vp)}
+.btn-teal{background:var(--teal);color:white;border-color:var(--teal)}
+.btn-mint{background:var(--mint);color:white;border-color:var(--mint)}
+.btn-sm{padding:7px 13px;font-size:12px}
+
+/* UPLOAD */
+.upload-zone{border:2px dashed var(--gray-bd);border-radius:14px;padding:32px;text-align:center;cursor:pointer;transition:all .2s;background:var(--gray-bg)}
+.upload-zone:hover,.upload-zone.drag{border-color:var(--vp);background:var(--vp-bg)}
+.upload-icon{font-size:32px;margin-bottom:10px}
+.upload-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.upload-sub{font-size:12px;color:var(--gray)}
+
+/* TABS */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--gray-bd);margin-bottom:20px;padding-bottom:0}
+.tab{padding:10px 16px;font-size:13px;font-weight:700;color:var(--gray);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .18s;font-family:inherit;background:none;border-left:none;border-right:none;border-top:none}
+.tab:hover{color:var(--vp)}
+.tab.active{color:var(--vp);border-bottom-color:var(--vp)}
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+
+/* CHAT */
+.chat-wrap{display:flex;flex-direction:column;height:460px;border:1px solid var(--gray-bd);border-radius:16px;overflow:hidden}
+.chat-header{padding:14px 18px;background:var(--vp);color:white;display:flex;align-items:center;gap:10px}
+.chat-avatar{width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.chat-name{font-size:13px;font-weight:800}
+.chat-status{font-size:11px;opacity:.7;display:flex;align-items:center;gap:4px}
+.chat-status::before{content:'';width:6px;height:6px;border-radius:50%;background:#00E676;display:inline-block}
+.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--gray-bg)}
+.msg{max-width:78%;padding:10px 14px;border-radius:14px;font-size:13px;line-height:1.5}
+.msg-bot{background:white;border:1px solid var(--gray-bd);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-user{background:var(--vp);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.msg-time{font-size:10px;color:var(--gray2);margin-top:3px;text-align:right}
+.chat-input-area{padding:12px;background:white;border-top:1px solid var(--gray-bd);display:flex;gap:8px;align-items:center}
+.chat-input{flex:1;border:1.5px solid var(--gray-bd);border-radius:10px;padding:9px 14px;font-size:13px;font-family:inherit;outline:none;transition:border-color .2s}
+.chat-input:focus{border-color:var(--vp)}
+.btn-send{width:36px;height:36px;border-radius:10px;background:var(--vp);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s}
+.btn-send:hover{background:var(--vp3)}
+
+/* BANNER */
+.vibe-banner{background:linear-gradient(135deg,var(--vp) 0%,var(--navy2) 100%);border-radius:18px;padding:24px 28px;color:white;position:relative;overflow:hidden;margin-bottom:20px}
+.vibe-banner::before{content:'';position:absolute;right:-40px;top:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.06)}
+.vibe-banner::after{content:'';position:absolute;right:60px;bottom:-50px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.04)}
+.banner-tag{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:6px}
+.banner-title{font-family:'Nunito',sans-serif;font-size:20px;font-weight:900;margin-bottom:8px;line-height:1.2}
+.banner-sub{font-size:13px;color:rgba(255,255,255,.7);max-width:400px;line-height:1.5}
+.banner-btn{margin-top:16px;padding:10px 20px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:10px;color:white;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;display:inline-block}
+.banner-btn:hover{background:rgba(255,255,255,.28)}
+
+/* MISSION WIZARD */
+.wizard-steps{display:flex;gap:0;margin-bottom:28px;position:relative}
+.wizard-steps::before{content:'';position:absolute;top:18px;left:0;right:0;height:2px;background:var(--gray-bd);z-index:0}
+.wstep{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;z-index:1}
+.wstep-num{width:36px;height:36px;border-radius:50%;border:2px solid var(--gray-bd);background:white;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--gray);transition:all .3s}
+.wstep.active .wstep-num{background:var(--vp);border-color:var(--vp);color:white}
+.wstep.done .wstep-num{background:var(--mint);border-color:var(--mint);color:white}
+.wstep-label{font-size:11px;font-weight:700;color:var(--gray);margin-top:6px;text-align:center}
+.wstep.active .wstep-label{color:var(--vp)}
+
+.wizard-panel{display:none}
+.wizard-panel.active{display:block}
+
+/* RESULT BOX */
+.result-box{background:var(--vp-bg);border:1.5px solid var(--vp);border-radius:16px;padding:20px 24px}
+.result-metric{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--vp-bg2)}
+.result-metric:last-child{border-bottom:none}
+.result-key{font-size:13px;color:var(--gray);font-weight:600}
+.result-val{font-size:15px;font-weight:900;color:var(--vp);font-family:'Nunito',sans-serif}
+
+/* AI RESULT */
+.ai-box{background:var(--navy);border-radius:14px;padding:20px;margin-top:16px}
+.ai-box-title{color:rgba(255,255,255,.5);font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ai-box-title::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal);animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.ai-script{color:rgba(255,255,255,.85);font-size:13px;line-height:1.7;font-style:italic}
+.ai-script strong{color:var(--vp2);font-style:normal}
+
+/* ROULETTE */
+.roulette-mini{width:80px;height:80px;border-radius:50%;border:4px solid rgba(255,255,255,.3);margin:0 auto;position:relative;animation:spin-s 15s linear infinite}
+@keyframes spin-s{to{transform:rotate(360deg)}}
+.roulette-mini svg{width:100%;height:100%}
+
+/* OFFER CARD */
+.offer-card{background:white;border-radius:16px;border:1px solid var(--gray-bd);overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.offer-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08)}
+.offer-header{padding:16px;background:var(--vp-bg)}
+.offer-logo-wrap{width:48px;height:48px;border-radius:12px;background:white;display:flex;align-items:center;justify-content:center;margin-bottom:10px;font-size:22px}
+.offer-brand{font-size:13px;font-weight:800;color:var(--navy)}
+.offer-desc{font-size:12px;color:var(--gray);margin-top:2px}
+.offer-body{padding:14px 16px}
+.offer-value{font-family:'Nunito',sans-serif;font-size:22px;font-weight:900;color:var(--vp)}
+.offer-meta{font-size:11px;color:var(--gray);margin-top:4px}
+.offer-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+.offer-footer{padding:12px 16px;border-top:1px solid var(--gray-bd);display:flex;align-items:center;justify-content:space-between}
+
+/* FINANCE TABLE */
+.fin-table{width:100%;border-collapse:collapse;font-size:13px}
+.fin-table th{text-align:left;padding:10px 14px;font-size:11px;font-weight:800;color:var(--gray);border-bottom:2px solid var(--gray-bd);background:var(--gray-bg);letter-spacing:.04em}
+.fin-table td{padding:12px 14px;border-bottom:1px solid var(--gray-bd);vertical-align:middle}
+.fin-table tr:last-child td{border-bottom:none}
+.fin-table tr:hover td{background:var(--gray-bg)}
+.status-badge{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:800;display:inline-block}
+.status-paid{background:var(--mint-bg);color:#065F46}
+.status-open{background:var(--amber-bg);color:#B45309}
+.status-due{background:var(--coral-bg);color:#BE123C}
+
+/* CALENDAR MINI */
+.cal-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;margin:12px 0}
+.cal-month{background:var(--gray-bg);border-radius:8px;padding:8px 6px;text-align:center;cursor:pointer;transition:all .18s;border:1px solid var(--gray-bd)}
+.cal-month:hover{border-color:var(--vp)}
+.cal-month.paid{background:var(--mint-bg);border-color:var(--mint)}
+.cal-month .cm-name{font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase}
+.cal-month .cm-val{font-size:12px;font-weight:800;color:var(--navy);margin-top:2px}
+.cal-month.paid .cm-name,.cal-month.paid .cm-val{color:#065F46}
+
+/* PERSONA RING */
+.persona-ring{width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--vp) 0% 35%,var(--teal) 35% 60%,var(--amber) 60% 80%,var(--pink) 80% 100%);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.persona-inner{width:70px;height:70px;border-radius:50%;background:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--navy);text-align:center;line-height:1.2}
+
+/* SWITCH */
+.switch-wrap{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--navy)}
+.switch{width:42px;height:24px;border-radius:12px;background:var(--gray-bd);position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.switch.on{background:var(--vp)}
+.switch::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .2s}
+.switch.on::after{transform:translateX(18px)}
+
+/* TOOLTIP */
+.tooltip-wrap{position:relative;display:inline-block}
+.tooltip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--navy);color:white;font-size:11px;padding:6px 10px;border-radius:8px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s;z-index:10}
+.tooltip-wrap:hover .tooltip{opacity:1}
+
+/* SLIDER */
+.slider{-webkit-appearance:none;width:100%;height:6px;background:var(--gray-bd);border-radius:3px;outline:none;transition:all .2s}
+.slider::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--vp);cursor:pointer;box-shadow:0 0 0 3px rgba(107,94,255,.2)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{transform:translateX(-100%)}
+  .main{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ LOGIN SCREEN ═══ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">ViΒE<span>Partner Portal</span></div>
+    <p class="login-sub">Acesse sua área de parceiro para gerenciar missões, ofertas e resultados</p>
+    <div class="form-group">
+      <label class="form-label">E-mail</label>
+      <input class="form-input" type="email" placeholder="seu@email.com" id="login-email" value="parceiro@empresa.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Senha</label>
+      <input class="form-input" type="password" placeholder="••••••••" id="login-pass" value="123456">
+    </div>
+    <button class="btn-login" onclick="doLogin()">Entrar no portal</button>
+    <p class="login-footer">Esqueceu sua senha? <a href="#">Recuperar acesso</a><br><br>Ainda não é parceiro? <a href="#">Fale com nosso time</a></p>
+  </div>
+</div>
+
+<!-- ═══ APP ═══ -->
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">ViΒE <span>Partner Portal</span></div>
+    <div class="sidebar-client">
+      <div class="client-avatar">GR</div>
+      <div>
+        <div class="client-name">Grupo Retail Ltda</div>
+        <div class="client-plan">Plano Pro · Ativo</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Principal</div>
+      <div class="nav-item active" onclick="navTo('home',this)">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h4a1 1 0 001-1v-3h2v3a1 1 0 001 1h4a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+        Home
+      </div>
+      <div class="nav-item" onclick="navTo('missions',this)">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+        Missões
+      </div>
+      <div class="nav-item" onclick="navTo('offers',this)">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        Ofertas &amp; Base
+      </div>
+      <div class="nav-section-label">Gestão</div>
+      <div class="nav-item" onclick="navTo('config',this)">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+        Configurar Missão
+      </div>
+      <div class="nav-item" onclick="navTo('finance',this)">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4a2 2 0 00-2 2v1h16V6a2 2 0 00-2-2H4zM18 9H2v5a2 2 0 002 2h12a2 2 0 002-2V9zM4 13a1 1 0 011-1h1a1 1 0 110 2H5a1 1 0 01-1-1zm5-1a1 1 0 100 2h1a1 1 0 100-2H9z"/></svg>
+        Financeiro
+        <span class="nav-badge">1</span>
+      </div>
+      <div class="nav-section-label">Suporte</div>
+      <div class="nav-item" onclick="navTo('chat',this)">
+        <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7zM7 9H5v2h2V9zm8 0h-2v2h2V9zM9 9h2v2H9V9z" clip-rule="evenodd"/></svg>
+        Atendimento
+      </div>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="btn-logout" onclick="doLogout()">Sair do portal</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard — Visão geral</div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" onclick="navTo('missions',document.querySelector('.nav-item:nth-child(2)'))">+ Nova Missão</button>
+        <div class="notif-bell">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="#6B7280"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/></svg>
+          <div class="notif-dot"></div>
+        </div>
+        <button class="topbar-btn primary" onclick="navTo('chat',document.querySelector('.nav-item:nth-child(6)'))">Falar com CS</button>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ═══ HOME ═══ -->
+      <section id="sec-home" class="page-section active">
+
+        <div class="vibe-banner">
+          <div class="banner-tag">Novidade do mês</div>
+          <div class="banner-title">Roleta sempre ativa para sua base! 🎡<br>Sorteio mensal de R$100k disponível</div>
+          <div class="banner-sub">Seus clientes agora giram a roleta a cada resgate. Configure sua missão e aumente o engajamento em até 3x.</div>
+          <button class="banner-btn" onclick="navTo('missions',document.querySelectorAll('.nav-item')[1])">Criar missão agora</button>
+        </div>
+
+        <!-- STATS ROW -->
+        <div class="g4" style="margin-bottom:20px">
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="stat-val">12.847</div>
+                <div class="stat-lbl">Consumidores com missão</div>
+                <div class="stat-delta delta-up">↑ +8.3% vs mês anterior</div>
+              </div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--vp-bg2);display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="#6B5EFF"><path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/></svg>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px"><span>Meta: 15.000</span><span>85%</span></div>
+              <div class="prog-wrap"><div class="prog-bar" style="width:85%;background:var(--vp)"></div></div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="stat-val">28.4%</div>
+                <div class="stat-lbl">Taxa de engajamento</div>
+                <div class="stat-delta delta-up">↑ +4.1pp vs meta 25%</div>
+              </div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--teal-bg);display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="#00BFA5"><path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11 4a1 1 0 10-2 0v4a1 1 0 102 0V7zm-3 1a1 1 0 10-2 0v3a1 1 0 102 0V8zM8 9a1 1 0 00-2 0v2a1 1 0 102 0V9z" clip-rule="evenodd"/></svg>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px"><span>Meta: 25%</span><span>Acima</span></div>
+              <div class="prog-wrap"><div class="prog-bar" style="width:95%;background:var(--teal)"></div></div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="stat-val">R$89.2k</div>
+                <div class="stat-lbl">Uplift gerado (mês)</div>
+                <div class="stat-delta delta-up">↑ +23% vs grupo controle</div>
+              </div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--mint-bg);display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="#10B981"><path d="M8.433 7.418c.155-.103.346-.196.567-.267v1.698a2.305 2.305 0 01-.567-.267C8.07 8.34 8 8.114 8 8c0-.114.07-.34.433-.582zM11 12.849v-1.698c.22.071.412.164.567.267.364.243.433.468.433.582 0 .114-.07.34-.433.582a2.305 2.305 0 01-.567.267z"/><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a1 1 0 10-2 0v.092a4.535 4.535 0 00-1.676.662C6.602 6.234 6 7.009 6 8c0 .99.602 1.765 1.324 2.246.48.32 1.054.545 1.676.662v1.941c-.391-.127-.68-.317-.843-.504a1 1 0 10-1.51 1.31c.562.649 1.413 1.076 2.353 1.253V15a1 1 0 102 0v-.092a4.535 4.535 0 001.676-.662C13.398 13.766 14 12.991 14 12c0-.99-.602-1.765-1.324-2.246A4.535 4.535 0 0011 9.092V7.151c.391.127.68.317.843.504a1 1 0 101.511-1.31c-.563-.649-1.413-1.076-2.354-1.253V5z" clip-rule="evenodd"/></svg>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px"><span>Custo Vibe: R$22k</span><span>ROI 4.1x</span></div>
+              <div class="prog-wrap"><div class="prog-bar" style="width:80%;background:var(--mint)"></div></div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div>
+                <div class="stat-val">4.391</div>
+                <div class="stat-lbl">Resgates este mês</div>
+                <div class="stat-delta delta-up">↑ +12% vs mês anterior</div>
+              </div>
+              <div style="width:40px;height:40px;border-radius:12px;background:var(--amber-bg);display:flex;align-items:center;justify-content:center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="#FF9800"><path fill-rule="evenodd" d="M5 2a2 2 0 00-2 2v14l3.5-2 3.5 2 3.5-2 3.5 2V4a2 2 0 00-2-2H5zm2.5 3a1.5 1.5 0 100 3 1.5 1.5 0 000-3zm6.207.293a1 1 0 00-1.414 0l-6 6a1 1 0 101.414 1.414l6-6a1 1 0 000-1.414zM12.5 10a1.5 1.5 0 100 3 1.5 1.5 0 000-3z" clip-rule="evenodd"/></svg>
+              </div>
+            </div>
+            <div style="margin-top:12px">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--gray);margin-bottom:4px"><span>Resgates únicos: 3.102</span><span>ISR: 74</span></div>
+              <div class="prog-wrap"><div class="prog-bar" style="width:74%;background:var(--amber)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MIDDLE ROW -->
+        <div class="g2" style="margin-bottom:20px">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div class="card-title">Missões ativas</div>
+              <button class="btn btn-sm btn-outline" onclick="navTo('config',document.querySelectorAll('.nav-item')[3])">Ver todas</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--gray-bg);border-radius:12px">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--vp-bg2);display:flex;align-items:center;justify-content:center;font-size:14px">🛒</div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:700;color:var(--navy)">Compre 3x e ganhe 500 VIBEs</div>
+                  <div style="font-size:11px;color:var(--gray);margin-top:2px">8.234 participantes · Encerra em 12 dias</div>
+                  <div class="prog-wrap" style="margin-top:6px"><div class="prog-bar" style="width:68%;background:var(--vp)"></div></div>
+                </div>
+                <span class="pill pill-mint">Ativa</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--gray-bg);border-radius:12px">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--teal-bg);display:flex;align-items:center;justify-content:center;font-size:14px">🎯</div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:700;color:var(--navy)">Primeira compra acima de R$150</div>
+                  <div style="font-size:11px;color:var(--gray);margin-top:2px">2.891 participantes · Encerra em 5 dias</div>
+                  <div class="prog-wrap" style="margin-top:6px"><div class="prog-bar" style="width:92%;background:var(--teal)"></div></div>
+                </div>
+                <span class="pill pill-amber">Urgente</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--gray-bg);border-radius:12px">
+                <div style="width:36px;height:36px;border-radius:10px;background:var(--amber-bg);display:flex;align-items:center;justify-content:center;font-size:14px">📦</div>
+                <div style="flex:1">
+                  <div style="font-size:13px;font-weight:700;color:var(--navy)">Reativação — 90 dias sem compra</div>
+                  <div style="font-size:11px;color:var(--gray);margin-top:2px">1.722 participantes · Sempre ativa</div>
+                  <div class="prog-wrap" style="margin-top:6px"><div class="prog-bar" style="width:45%;background:var(--amber)"></div></div>
+                </div>
+                <span class="pill pill-mint">Ativa</span>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+              <div class="card-title">ISR — Saúde da recompensa</div>
+              <span class="pill pill-teal">74 · Estável</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600">Valor percebido do desconto</span><span style="font-weight:800;color:var(--vp)">78/100</span></div>
+                <div class="prog-wrap"><div class="prog-bar" style="width:78%;background:var(--vp)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600">Força da roleta (esperança)</span><span style="font-weight:800;color:var(--amber)">82/100</span></div>
+                <div class="prog-wrap"><div class="prog-bar" style="width:82%;background:var(--amber)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600">Força do gatilho de urgência</span><span style="font-weight:800;color:var(--teal)">65/100</span></div>
+                <div class="prog-wrap"><div class="prog-bar" style="width:65%;background:var(--teal)"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="font-weight:600">NPS do programa</span><span style="font-weight:800;color:var(--mint)">71/100</span></div>
+                <div class="prog-wrap"><div class="prog-bar" style="width:71%;background:var(--mint)"></div></div>
+              </div>
+            </div>
+            <div style="margin-top:14px;padding:12px;background:var(--amber-bg);border-radius:10px;font-size:12px;color:#B45309">
+              <strong>Atenção:</strong> Gatilho de urgência abaixo da média. Recomendamos aumentar a frequência de comunicações em horários de pico.
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="card">
+          <div class="card-title" style="margin-bottom:14px">Ações rápidas recomendadas</div>
+          <div class="g4">
+            <button class="btn btn-outline" style="flex-direction:column;padding:16px;height:auto;text-align:center;border-radius:14px" onclick="navTo('missions',document.querySelectorAll('.nav-item')[1])">
+              <div style="font-size:24px;margin-bottom:6px">🚀</div>
+              <div style="font-size:12px;font-weight:700">Criar missão</div>
+            </button>
+            <button class="btn btn-ghost" style="flex-direction:column;padding:16px;height:auto;text-align:center;border-radius:14px" onclick="navTo('offers',document.querySelectorAll('.nav-item')[2])">
+              <div style="font-size:24px;margin-bottom:6px">⭐</div>
+              <div style="font-size:12px;font-weight:700">Ver ofertas</div>
+            </button>
+            <button class="btn btn-ghost" style="flex-direction:column;padding:16px;height:auto;text-align:center;border-radius:14px" onclick="navTo('finance',document.querySelectorAll('.nav-item')[4])">
+              <div style="font-size:24px;margin-bottom:6px">💳</div>
+              <div style="font-size:12px;font-weight:700">Ver fatura</div>
+            </button>
+            <button class="btn btn-ghost" style="flex-direction:column;padding:16px;height:auto;text-align:center;border-radius:14px" onclick="navTo('chat',document.querySelectorAll('.nav-item')[5])">
+              <div style="font-size:24px;margin-bottom:6px">💬</div>
+              <div style="font-size:12px;font-weight:700">Falar com CS</div>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ═══ MISSÕES (WIZARD) ═══ -->
+      <section id="sec-missions" class="page-section">
+        <div class="sec-label">Criador de missão</div>
+        <div class="sec-title">Nova Missão com IA</div>
+        <div class="sec-sub">Preencha as informações do seu negócio e a IA Vibe gera resultados esperados, textos e o book de ação completo.</div>
+
+        <div class="wizard-steps" id="wizard-steps">
+          <div class="wstep active" id="ws1"><div class="wstep-num">1</div><div class="wstep-label">Sobre o negócio</div></div>
+          <div class="wstep" id="ws2"><div class="wstep-num">2</div><div class="wstep-label">Upload &amp; Análise</div></div>
+          <div class="wstep" id="ws3"><div class="wstep-num">3</div><div class="wstep-label">Resultados esperados</div></div>
+          <div class="wstep" id="ws4"><div class="wstep-num">4</div><div class="wstep-label">Book de ação</div></div>
+        </div>
+
+        <!-- STEP 1 -->
+        <div class="wizard-panel active" id="wp1">
+          <div class="card">
+            <div class="g2">
+              <div>
+                <div class="f-group">
+                  <label class="f-label">Nome da missão</label>
+                  <input class="f-input" placeholder="Ex: Compre 3x e ganhe VIBEs">
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Segmento do negócio</label>
+                  <select class="f-input f-select">
+                    <option>Varejo alimentício</option>
+                    <option>Moda &amp; vestuário</option>
+                    <option>Farmácia &amp; saúde</option>
+                    <option>Tecnologia &amp; eletrônicos</option>
+                    <option>Serviços financeiros</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Objetivo principal da missão</label>
+                  <select class="f-input f-select">
+                    <option>Aumentar frequência de compra</option>
+                    <option>Elevar ticket médio</option>
+                    <option>Reativar clientes inativos</option>
+                    <option>Ampliar mix de categorias</option>
+                    <option>Aquisição de novos clientes</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Tamanho da base elegível</label>
+                  <input class="f-input" type="number" placeholder="Ex: 50000">
+                </div>
+              </div>
+              <div>
+                <div class="f-group">
+                  <label class="f-label">Ticket médio atual (R$)</label>
+                  <input class="f-input" type="number" placeholder="Ex: 85">
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Frequência média de compra (por mês)</label>
+                  <input class="f-input" type="number" placeholder="Ex: 1.8">
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Canal principal de comunicação com a base</label>
+                  <select class="f-input f-select">
+                    <option>E-mail marketing</option>
+                    <option>Push notification</option>
+                    <option>WhatsApp / SMS</option>
+                    <option>Múltiplos canais</option>
+                  </select>
+                </div>
+                <div class="f-group">
+                  <label class="f-label">Descreva a ação (o que o consumidor precisa fazer)</label>
+                  <textarea class="f-input f-textarea" placeholder="Ex: O consumidor precisa realizar 3 compras acima de R$80 no período de 30 dias para acumular 500 créditos Vibe..."></textarea>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px">
+              <button class="btn btn-primary" onclick="wizardNext(2)">Próximo — Upload e análise →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="wizard-panel" id="wp2">
+          <div class="card" style="margin-bottom:16px">
+            <div class="card-title" style="margin-bottom:4px">Upload de dados para análise completa</div>
+            <div class="card-sub" style="margin-bottom:16px">Quanto mais dados você enviar, mais precisa será a projeção de resultado.</div>
+            <div class="g2">
+              <div>
+                <div class="upload-zone" id="uzone" ondragover="event.preventDefault();this.classList.add('drag')" ondragleave="this.classList.remove('drag')" onclick="document.getElementById('file-upload').click()">
+                  <div class="upload-icon">📁</div>
+                  <div class="upload-title">Arraste seus arquivos aqui</div>
+                  <div class="upload-sub">ou clique para selecionar · CSV, XLSX, PDF · até 50MB</div>
+                  <input type="file" id="file-upload" multiple style="display:none" accept=".csv,.xlsx,.pdf" onchange="handleFiles(this.files)">
+                </div>
+                <div id="file-list" style="margin-top:12px;display:flex;flex-direction:column;gap:6px"></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="padding:14px;background:var(--vp-bg);border-radius:12px;border:1px solid var(--vp-bg2)">
+                  <div style="font-size:12px;font-weight:800;color:var(--vp);margin-bottom:8px">Arquivos recomendados:</div>
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--navy)"><span style="color:var(--mint)">✓</span> Histórico de transações (12 meses)</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--navy)"><span style="color:var(--mint)">✓</span> Base de clientes segmentada</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--navy)"><span style="color:var(--amber)">→</span> Resultados de campanhas anteriores</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--navy)"><span style="color:var(--amber)">→</span> Taxa de abertura de e-mails</div>
+                    <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray)">+ Qualquer dado de comportamento</div>
+                  </div>
+                </div>
+                <div style="padding:14px;background:var(--mint-bg);border-radius:12px;border:1px solid var(--mint-bg)">
+                  <div style="font-size:12px;font-weight:800;color:var(--mint);margin-bottom:6px">Análise sem upload</div>
+                  <div style="font-size:12px;color:var(--gray)">Você pode avançar sem upload. A IA usará benchmarks do seu segmento para gerar as projeções.</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:16px">
+              <button class="btn btn-ghost" onclick="wizardNext(1)">← Voltar</button>
+              <button class="btn btn-primary" onclick="wizardNext(3);runAnalysis()">Analisar com IA →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 — RESULTS -->
+        <div class="wizard-panel" id="wp3">
+          <div id="analysis-loading" style="text-align:center;padding:48px">
+            <div style="font-size:48px;margin-bottom:16px;animation:spin-s 2s linear infinite;display:inline-block">⚙️</div>
+            <div style="font-size:16px;font-weight:700;color:var(--navy);margin-bottom:6px">IA Vibe analisando seus dados...</div>
+            <div style="font-size:13px;color:var(--gray)">Clusterizando base, calculando propensão e projetando uplift</div>
+          </div>
+          <div id="analysis-result" style="display:none">
+            <div class="g2" style="margin-bottom:16px">
+              <div class="result-box">
+                <div style="font-size:14px;font-weight:800;color:var(--navy);margin-bottom:12px">Projeção de resultados</div>
+                <div class="result-metric"><span class="result-key">Taxa de engajamento esperada</span><span class="result-val">22–28%</span></div>
+                <div class="result-metric"><span class="result-key">Consumidores que vão participar</span><span class="result-val">~11.200</span></div>
+                <div class="result-metric"><span class="result-key">Uplift de ticket médio</span><span class="result-val">+18–24%</span></div>
+                <div class="result-metric"><span class="result-key">Uplift de frequência</span><span class="result-val">+12–16%</span></div>
+                <div class="result-metric"><span class="result-key">Receita incremental estimada</span><span class="result-val">R$68k–R$94k</span></div>
+                <div class="result-metric"><span class="result-key">Taxa de reativação de inativos</span><span class="result-val">+17%</span></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div class="card-sm" style="background:var(--mint-bg);border-color:var(--mint)">
+                  <div style="font-size:12px;font-weight:800;color:var(--mint);margin-bottom:4px">Melhor cluster para esta ação</div>
+                  <div style="font-size:14px;font-weight:700;color:var(--navy)">Clientes ativos com frequência &gt;1.5x/mês</div>
+                  <div style="font-size:12px;color:var(--gray);margin-top:4px">23% da base · Alta propensão a desconto</div>
+                </div>
+                <div class="card-sm" style="background:var(--amber-bg);border-color:var(--amber)">
+                  <div style="font-size:12px;font-weight:800;color:var(--amber);margin-bottom:4px">Atenção</div>
+                  <div style="font-size:13px;color:var(--navy)">Cluster de alto valor (ticket &gt;R$200) tem baixa propensão a missões de frequência. Recomendar missão de mix/cesta.</div>
+                </div>
+                <div class="card-sm">
+                  <div style="font-size:12px;font-weight:800;color:var(--vp);margin-bottom:4px">Canal recomendado</div>
+                  <div style="font-size:13px;color:var(--navy)">E-mail (taxa abertura estimada 38%) + Push pós-compra (D+1). Evite SMS para este cluster — custo alto, CTR baixo.</div>
+                </div>
+              </div>
+            </div>
+            <div class="ai-box">
+              <div class="ai-box-title">IA Vibe — Script de comunicação gerado</div>
+              <div class="ai-script">
+                <strong>Linha de assunto:</strong> "Sua próxima compra vai valer o dobro 🎡"<br><br>
+                <strong>Corpo do e-mail:</strong> "Olá [NOME], como parceiro especial da [MARCA], preparamos algo exclusivo para você. A cada compra acima de R$[VALOR] nos próximos 30 dias, você acumula [X] créditos Vibe — e ainda gira nossa roleta para concorrer a prêmios incríveis, incluindo o sorteio mensal de R$100 mil.<br><br>
+                Sua missão começa hoje: <strong>faça 3 compras e garanta seus créditos</strong>. Simples assim.<br><br>
+                [BOTÃO CTA: Quero participar →]<br><br>
+                <em>*Válido até [DATA]. Créditos acumulados em até 24h após cada transação."</em>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px">
+                <button class="btn btn-sm btn-teal">Copiar script</button>
+                <button class="btn btn-sm btn-ghost" style="color:white;border-color:rgba(255,255,255,.2)">Regenerar versão</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:16px">
+              <button class="btn btn-ghost" onclick="wizardNext(2)">← Voltar</button>
+              <button class="btn btn-primary" onclick="wizardNext(4)">Gerar book de ação completo →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4 — BOOK -->
+        <div class="wizard-panel" id="wp4">
+          <div class="card" style="margin-bottom:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+              <div>
+                <div class="card-title">Book de ação completo</div>
+                <div class="card-sub">Gerado pela IA Vibe com base na sua missão e nos resultados esperados</div>
+              </div>
+              <button class="btn btn-primary">⬇ Baixar PDF</button>
+            </div>
+            <div class="tabs">
+              <button class="tab active" onclick="switchTab(this,'bt')">Comunicação</button>
+              <button class="tab" onclick="switchTab(this,'bb')">Banners &amp; peças</button>
+              <button class="tab" onclick="switchTab(this,'bc')">Cronograma</button>
+              <button class="tab" onclick="switchTab(this,'bd')">Scripts CRM</button>
+            </div>
+            <div id="bt" class="tab-panel active">
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div style="padding:14px 16px;background:var(--vp-bg);border-radius:12px;border-left:3px solid var(--vp)">
+                  <div style="font-size:11px;font-weight:800;color:var(--vp);margin-bottom:4px">E-MAIL 1 · DIA 1 (Lançamento)</div>
+                  <div style="font-size:13px;font-weight:700;color:var(--navy)">Assunto: "Sua próxima compra vai valer o dobro 🎡"</div>
+                  <div style="font-size:12px;color:var(--gray);margin-top:4px">Para: Base ativa + cluster de alta propensão · Horário: 9h30 · Segmento: Todos</div>
+                </div>
+                <div style="padding:14px 16px;background:var(--teal-bg);border-radius:12px;border-left:3px solid var(--teal)">
+                  <div style="font-size:11px;font-weight:800;color:var(--teal2);margin-bottom:4px">PUSH NOTIFICATION · DIA 1 (pós-compra)</div>
+                  <div style="font-size:13px;font-weight:700;color:var(--navy)">Mensagem: "Você está participando da missão! Faltam 2 compras para ganhar seus VIBEs 🎁"</div>
+                  <div style="font-size:12px;color:var(--gray);margin-top:4px">Gatilho: confirmação de compra · Automatizado · Para todos os participantes</div>
+                </div>
+                <div style="padding:14px 16px;background:var(--amber-bg);border-radius:12px;border-left:3px solid var(--amber)">
+                  <div style="font-size:11px;font-weight:800;color:var(--amber);margin-bottom:4px">E-MAIL 2 · DIA 14 (Lembrete de urgência)</div>
+                  <div style="font-size:13px;font-weight:700;color:var(--navy)">Assunto: "⏰ Faltam 14 dias — você está a 1 compra de ganhar seus créditos"</div>
+                  <div style="font-size:12px;color:var(--gray);margin-top:4px">Para: Participantes com 2 de 3 compras feitas · Alta urgência</div>
+                </div>
+                <div style="padding:14px 16px;background:var(--coral-bg);border-radius:12px;border-left:3px solid var(--coral)">
+                  <div style="font-size:11px;font-weight:800;color:var(--coral);margin-bottom:4px">E-MAIL 3 · DIA 28 (Urgência máxima)</div>
+                  <div style="font-size:13px;font-weight:700;color:var(--navy)">Assunto: "🚨 Últimas 48h! Não perca seus créditos Vibe"</div>
+                  <div style="font-size:12px;color:var(--gray);margin-top:4px">Para: Quem ainda não completou a missão · Contagem regressiva no e-mail</div>
+                </div>
+              </div>
+            </div>
+            <div id="bb" class="tab-panel">
+              <div class="g3" style="margin-bottom:12px">
+                <div style="background:var(--vp-bg2);border-radius:12px;aspect-ratio:16/5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--vp);border:1px dashed var(--vp)">Banner Topo de E-mail 600×188px</div>
+                <div style="background:var(--teal-bg);border-radius:12px;aspect-ratio:16/5;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--teal2);border:1px dashed var(--teal)">Banner Push / In-App 1200×628px</div>
+              </div>
+              <div class="g4">
+                <div style="background:var(--amber-bg);border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--amber);border:1px dashed var(--amber);text-align:center;padding:10px">Post Instagram 1080×1080px</div>
+                <div style="background:var(--pink-bg);border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--pink);border:1px dashed var(--pink);text-align:center;padding:10px">Story 1080×1920px</div>
+                <div style="background:var(--vp-bg2);border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--vp);border:1px dashed var(--vp);text-align:center;padding:10px">Banner Site 300×250px</div>
+                <div style="background:var(--mint-bg);border-radius:12px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--mint);border:1px dashed var(--mint);text-align:center;padding:10px">Card WhatsApp 800×418px</div>
+              </div>
+              <div style="margin-top:12px;padding:12px 14px;background:var(--vp-bg);border-radius:10px;font-size:12px;color:var(--vp);font-weight:600">As peças com as especificações acima devem ser enviadas ao time de MKT Vibe para aprovação em até 48h antes do lançamento.</div>
+            </div>
+            <div id="bc" class="tab-panel">
+              <table class="fin-table">
+                <thead><tr><th>Dia</th><th>Ação</th><th>Canal</th><th>Responsável</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>D+0</td><td>Lançamento da missão + e-mail 1</td><td>E-mail + Push</td><td>MKT Cliente</td><td><span class="status-badge status-open">A fazer</span></td></tr>
+                  <tr><td>D+1</td><td>Post nas redes sociais</td><td>Instagram + Facebook</td><td>MKT Cliente</td><td><span class="status-badge status-open">A fazer</span></td></tr>
+                  <tr><td>D+1</td><td>Push pós-compra configurado</td><td>Push automático</td><td>CS Vibe</td><td><span class="status-badge status-paid">Configurado</span></td></tr>
+                  <tr><td>D+7</td><td>Report semanal intermediário</td><td>Dashboard</td><td>CS Vibe</td><td><span class="status-badge status-open">A fazer</span></td></tr>
+                  <tr><td>D+14</td><td>E-mail lembrete urgência</td><td>E-mail segmentado</td><td>MKT Cliente</td><td><span class="status-badge status-open">A fazer</span></td></tr>
+                  <tr><td>D+28</td><td>E-mail urgência máxima 48h</td><td>E-mail + Push</td><td>MKT Cliente</td><td><span class="status-badge status-open">A fazer</span></td></tr>
+                  <tr><td>D+30</td><td>Encerramento + relatório final</td><td>Dashboard</td><td>CS Vibe</td><td><span class="status-badge status-open">A fazer</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="bd" class="tab-panel">
+              <div class="ai-box">
+                <div class="ai-box-title">Scripts CRM gerados pela IA Vibe — prontos para usar</div>
+                <div style="display:flex;flex-direction:column;gap:14px">
+                  <div>
+                    <div style="font-size:11px;font-weight:800;color:var(--vp2);margin-bottom:4px">SCRIPT E-MAIL LANÇAMENTO</div>
+                    <div class="ai-script">Assunto: Sua próxima compra vai valer o dobro 🎡<br>Pré-header: Créditos Vibe + Roleta + Sorteio de R$100k esperando por você<br>CTA: "Participar da missão →"</div>
+                  </div>
+                  <div style="height:1px;background:rgba(255,255,255,.1)"></div>
+                  <div>
+                    <div style="font-size:11px;font-weight:800;color:var(--teal);margin-bottom:4px">SCRIPT PUSH NOTIFICATION (gatilho pós-compra)</div>
+                    <div class="ai-script">Título: "Missão em progresso! 🎯"<br>Corpo: "Você fez [X] de 3 compras. Mais [Y] e você garante seus [Z] créditos Vibe!"</div>
+                  </div>
+                  <div style="height:1px;background:rgba(255,255,255,.1)"></div>
+                  <div>
+                    <div style="font-size:11px;font-weight:800;color:var(--amber);margin-bottom:4px">SCRIPT WHATSAPP (lembrete D+20)</div>
+                    <div class="ai-script">*[MARCA]* 🎡 Ei [NOME]! Você está participando da nossa missão especial Vibe?<br>Faltam apenas [X] dias para garantir seus [Y] créditos. Cada compra conta!<br>▶ Acesse o app e confira seu progresso: [LINK]</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <button class="btn btn-primary">Enviar para o time de CRM</button>
+                <button class="btn btn-ghost">⬇ Baixar todos os scripts</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-top:16px">
+            <button class="btn btn-ghost" onclick="wizardNext(3)">← Voltar</button>
+            <button class="btn btn-mint" onclick="navTo('config',document.querySelectorAll('.nav-item')[3])">Publicar missão →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ OFERTAS & BASE ═══ -->
+      <section id="sec-offers" class="page-section">
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab(this,'ot-ofertas')">Catálogo de ofertas</button>
+          <button class="tab" onclick="switchTab(this,'ot-base')">Análise da base</button>
+          <button class="tab" onclick="switchTab(this,'ot-rec')">Recomendações</button>
+        </div>
+
+        <div id="ot-ofertas" class="tab-panel active">
+          <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap">
+            <button class="btn btn-primary btn-sm">Todas</button>
+            <button class="btn btn-ghost btn-sm">Subsidiadas</button>
+            <button class="btn btn-ghost btn-sm">Fit com sua base</button>
+            <button class="btn btn-ghost btn-sm">Novas esta semana</button>
+            <button class="btn btn-ghost btn-sm">Alimentação</button>
+            <button class="btn btn-ghost btn-sm">Transporte</button>
+          </div>
+          <div class="g4" style="margin-bottom:20px">
+            <div class="offer-card">
+              <div class="offer-header">
+                <div class="offer-logo-wrap">🚗</div>
+                <div class="offer-brand">Uber</div>
+                <div class="offer-desc">Mobilidade &amp; transporte</div>
+              </div>
+              <div class="offer-body">
+                <div class="offer-value">R$40 off</div>
+                <div class="offer-meta">Válido até 31/05 · Das 06h às 23h</div>
+                <div class="offer-tags">
+                  <span class="pill pill-mint">Subsidiada</span>
+                  <span class="pill pill-teal">Fit 87%</span>
+                </div>
+              </div>
+              <div class="offer-footer">
+                <span style="font-size:11px;color:var(--gray)">R$18/un. para você</span>
+                <button class="btn btn-sm btn-outline">Comprar</button>
+              </div>
+            </div>
+            <div class="offer-card">
+              <div class="offer-header" style="background:var(--teal-bg)">
+                <div class="offer-logo-wrap">🍕</div>
+                <div class="offer-brand">iFood</div>
+                <div class="offer-desc">Alimentação &amp; delivery</div>
+              </div>
+              <div class="offer-body">
+                <div class="offer-value">R$30 off</div>
+                <div class="offer-meta">Válido até 15/06 · Sem restrição de horário</div>
+                <div class="offer-tags">
+                  <span class="pill pill-amber">Nova esta semana</span>
+                  <span class="pill pill-teal">Fit 91%</span>
+                </div>
+              </div>
+              <div class="offer-footer">
+                <span style="font-size:11px;color:var(--gray)">R$12/un. para você</span>
+                <button class="btn btn-sm btn-outline">Comprar</button>
+              </div>
+            </div>
+            <div class="offer-card">
+              <div class="offer-header" style="background:var(--pink-bg)">
+                <div class="offer-logo-wrap">🎵</div>
+                <div class="offer-brand">Spotify</div>
+                <div class="offer-desc">Streaming &amp; entretenimento</div>
+              </div>
+              <div class="offer-body">
+                <div class="offer-value">3 meses Premium</div>
+                <div class="offer-meta">Válido até 30/06 · Novos usuários</div>
+                <div class="offer-tags">
+                  <span class="pill pill-vp">Popular</span>
+                  <span class="pill pill-sky">Fit 73%</span>
+                </div>
+              </div>
+              <div class="offer-footer">
+                <span style="font-size:11px;color:var(--gray)">R$35/un. para você</span>
+                <button class="btn btn-sm btn-outline">Comprar</button>
+              </div>
+            </div>
+            <div class="offer-card">
+              <div class="offer-header" style="background:var(--gold-bg)">
+                <div class="offer-logo-wrap">🛍️</div>
+                <div class="offer-brand">Amazon</div>
+                <div class="offer-desc">Marketplace &amp; e-commerce</div>
+              </div>
+              <div class="offer-body">
+                <div class="offer-value">R$50 off</div>
+                <div class="offer-meta">Válido até 20/06 · Compras &gt;R$200</div>
+                <div class="offer-tags">
+                  <span class="pill pill-mint">Subsidiada</span>
+                  <span class="pill pill-teal">Fit 68%</span>
+                </div>
+              </div>
+              <div class="offer-footer">
+                <span style="font-size:11px;color:var(--gray)">R$22/un. para você</span>
+                <button class="btn btn-sm btn-outline">Comprar</button>
+              </div>
+            </div>
+            <div class="offer-card">
+              <div class="offer-header" style="background:var(--sky-bg)">
+                <div class="offer-logo-wrap">💊</div>
+                <div class="offer-brand">Drogasil</div>
+                <div class="offer-desc">Farmácia &amp; saúde</div>
+              </div>
+              <div class="offer-body">
+                <div class="offer-value">20% off</div>
+                <div class="offer-meta">Válido até 10/06 · Produtos selecionados</div>
+                <div class="offer-tags">
+                  <span class="pill pill-amber">Nova</span>
+                  <span class="pill pill-sky">Fit 82%</span>
+                </div>
+              </div>
+              <div class="offer-footer">
+                <span style="font-size:11px;color:var(--gray)">R$8/un. para você</span>
+                <button class="btn btn-sm btn-outline">Comprar</button>
+              </div>
+            </div>
+            <div class="offer-card">
+              <div class="offer-header" style="background:var(--coral-bg)">
+                <div class="offer-logo-wrap">📚</div>
+                <div class="offer-brand">Empiricus</div>
+                <div class="offer-desc">Educação financeira</div>
+              </div>
+              <div class="offer-body">
+                <div class="offer-value">60 dias grátis</div>
+                <div class="offer-meta">Válido até 30/06 · Apenas assinantes novos</div>
+                <div class="offer-tags">
+                  <span class="pill pill-vp">Exclusiva</span>
+                  <span class="pill pill-sky">Fit 65%</span>
+                </div>
+              </div>
+              <div class="offer-footer">
+                <span style="font-size:11px;color:var(--gray)">R$0 custo para você</span>
+                <button class="btn btn-sm btn-outline">Ativar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ot-base" class="tab-panel">
+          <div class="g2" style="margin-bottom:16px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:16px">Engajamento da base</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div class="stat-card" style="background:var(--vp-bg);border-color:var(--vp-bg2)">
+                  <div style="display:flex;justify-content:space-between">
+                    <div><div style="font-size:22px;font-weight:900;color:var(--vp);font-family:'Nunito',sans-serif">4.391</div><div style="font-size:12px;color:var(--gray)">Total de resgates no mês</div></div>
+                    <div><div style="font-size:22px;font-weight:900;color:var(--teal);font-family:'Nunito',sans-serif">1.204</div><div style="font-size:12px;color:var(--gray)">Mais de 1 resgate</div></div>
+                    <div><div style="font-size:22px;font-weight:900;color:var(--mint);font-family:'Nunito',sans-serif">342</div><div style="font-size:12px;color:var(--gray)">Mais de 3 resgates</div></div>
+                  </div>
+                </div>
+                <div>
+                  <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:8px">Distribuição por cluster</div>
+                  <div style="display:flex;flex-direction:column;gap:8px">
+                    <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:600">Ativos (compra &lt;60d)</span><span>6.847 · 53%</span></div><div class="prog-wrap"><div class="prog-bar" style="width:53%;background:var(--vp)"></div></div></div>
+                    <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:600">Novos (&lt;30d)</span><span>2.341 · 18%</span></div><div class="prog-wrap"><div class="prog-bar" style="width:18%;background:var(--mint)"></div></div></div>
+                    <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:600">Em risco (61–90d)</span><span>2.108 · 16%</span></div><div class="prog-wrap"><div class="prog-bar" style="width:16%;background:var(--amber)"></div></div></div>
+                    <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:600">Inativos (&gt;90d)</span><span>1.551 · 13%</span></div><div class="prog-wrap"><div class="prog-bar" style="width:13%;background:var(--coral)"></div></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:16px">Persona da base</div>
+              <div style="text-align:center;margin-bottom:16px">
+                <div class="persona-ring">
+                  <div class="persona-inner">Sua base</div>
+                </div>
+                <div style="display:flex;justify-content:center;gap:16px;margin-top:12px;flex-wrap:wrap">
+                  <div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:10px;height:10px;border-radius:3px;background:var(--vp)"></div>Millennials 35%</div>
+                  <div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:10px;height:10px;border-radius:3px;background:var(--teal)"></div>Gen X 25%</div>
+                  <div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:10px;height:10px;border-radius:3px;background:var(--amber)"></div>Gen Z 20%</div>
+                  <div style="display:flex;align-items:center;gap:5px;font-size:11px"><div style="width:10px;height:10px;border-radius:3px;background:var(--pink)"></div>Outros 20%</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="padding:10px 12px;background:var(--gray-bg);border-radius:10px;font-size:12px"><strong>Ticket médio:</strong> R$87 · <strong>Freq.:</strong> 1.8x/mês · <strong>Canal preferido:</strong> E-mail</div>
+                <div style="padding:10px 12px;background:var(--vp-bg);border-radius:10px;font-size:12px"><strong>Alta propensão a:</strong> Desconto direto (73%), Frete grátis (61%), Cashback (55%)</div>
+                <div style="padding:10px 12px;background:var(--teal-bg);border-radius:10px;font-size:12px"><strong>Melhor horário:</strong> 9h–11h e 18h–20h · <strong>Dia da semana:</strong> Terça e Quinta</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="ot-rec" class="tab-panel">
+          <div class="g2">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">Ações recomendadas pela IA Vibe</div>
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <div style="padding:14px;background:var(--mint-bg);border:1px solid var(--mint);border-radius:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-size:13px;font-weight:800;color:var(--navy)">Missão de reativação — 16% da base em risco</div><span class="pill pill-coral">Urgente</span></div>
+                  <div style="font-size:12px;color:var(--gray)">2.108 clientes sem compra há 61–90 dias. Missão de reativação com bônus de 800 créditos pode resgatar até 22% deste cluster.</div>
+                  <button class="btn btn-sm btn-mint" style="margin-top:10px" onclick="navTo('missions',document.querySelectorAll('.nav-item')[1])">Criar missão</button>
+                </div>
+                <div style="padding:14px;background:var(--vp-bg);border:1px solid var(--vp-bg2);border-radius:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-size:13px;font-weight:800;color:var(--navy)">Oferta Uber para base Millennials</div><span class="pill pill-teal">Fit alto</span></div>
+                  <div style="font-size:12px;color:var(--gray)">87% de fit com 35% da sua base (Millennials). Oferta de R$40 em Uber aumenta percepção de valor em até 2.3x para este perfil.</div>
+                  <button class="btn btn-sm btn-outline" style="margin-top:10px" onclick="navTo('offers',document.querySelectorAll('.nav-item')[2])">Ver oferta</button>
+                </div>
+                <div style="padding:14px;background:var(--amber-bg);border:1px solid var(--amber-bg);border-radius:12px">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-size:13px;font-weight:800;color:var(--navy)">Aumentar frequência no cluster ativo</div><span class="pill pill-amber">Oportunidade</span></div>
+                  <div style="font-size:12px;color:var(--gray)">Cluster ativo tem frequência 1.8x/mês. Uma missão de frequência pode elevar para 2.4x, gerando +R$34k de receita incremental.</div>
+                  <button class="btn btn-sm btn-ghost" style="margin-top:10px" onclick="navTo('missions',document.querySelectorAll('.nav-item')[1])">Simular missão</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">Desempenho das ofertas ativas</div>
+              <table class="fin-table">
+                <thead><tr><th>Oferta</th><th>Resgates</th><th>Taxa</th><th>ROI est.</th></tr></thead>
+                <tbody>
+                  <tr><td>Uber R$40</td><td>1.203</td><td><span class="pill pill-mint">34%</span></td><td>3.8x</td></tr>
+                  <tr><td>iFood R$30</td><td>876</td><td><span class="pill pill-teal">28%</span></td><td>2.9x</td></tr>
+                  <tr><td>Spotify 3 meses</td><td>445</td><td><span class="pill pill-amber">18%</span></td><td>2.1x</td></tr>
+                  <tr><td>Amazon R$50</td><td>312</td><td><span class="pill pill-amber">14%</span></td><td>1.8x</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ CONFIGURAR MISSÃO ═══ -->
+      <section id="sec-config" class="page-section">
+        <div class="sec-label">Configuração avançada</div>
+        <div class="sec-title">Parâmetros da Missão</div>
+        <div class="sec-sub">Configure os detalhes técnicos. O sistema calcula a taxa esperada, receita e custo em tempo real.</div>
+        <div class="g2">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">Configuração principal</div>
+              <div class="f-group"><label class="f-label">Nome da missão</label><input class="f-input" value="Compre 3x e ganhe VIBEs"></div>
+              <div class="f-group"><label class="f-label">Tipo de missão</label>
+                <select class="f-input f-select"><option>Frequência de compra</option><option>Valor de ticket</option><option>Categoria específica</option><option>Reativação</option></select>
+              </div>
+              <div class="f-group"><label class="f-label">Número de ações necessárias (ex: 3 compras)</label><input class="f-input" type="number" value="3" oninput="updateCalcs()"></div>
+              <div class="f-group"><label class="f-label">Valor mínimo por compra (R$)</label><input class="f-input" type="number" value="80" oninput="updateCalcs()"></div>
+              <div class="f-group"><label class="f-label">Créditos Vibe ao completar a missão</label>
+                <input type="range" class="slider" min="100" max="2000" step="50" value="500" id="credits-slider" oninput="updateCalcs();document.getElementById('credits-val').textContent=this.value">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);margin-top:6px"><span>100</span><span id="credits-val" style="font-weight:800;color:var(--vp)">500</span><span>2.000</span></div>
+              </div>
+              <div class="f-group"><label class="f-label">Duração da missão (dias)</label>
+                <input type="range" class="slider" min="7" max="90" step="7" value="30" id="duration-slider" oninput="updateCalcs();document.getElementById('duration-val').textContent=this.value">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);margin-top:6px"><span>7</span><span id="duration-val" style="font-weight:800;color:var(--vp)">30</span> dias<span>90</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:14px">Segmentação</div>
+              <div class="f-group"><label class="f-label">Público-alvo</label>
+                <select class="f-input f-select"><option>Toda a base elegível</option><option>Apenas cluster ativo</option><option>Apenas inativos</option><option>Novos clientes</option><option>Segmento personalizado</option></select>
+              </div>
+              <div class="f-group"><label class="f-label">Tamanho do grupo controle</label>
+                <input type="range" class="slider" min="10" max="30" step="5" value="20" oninput="document.getElementById('ctrl-val').textContent=this.value+'%'">
+                <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gray);margin-top:6px"><span>10%</span><span id="ctrl-val" style="font-weight:800;color:var(--vp)">20%</span><span>30%</span></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div class="switch-wrap"><div class="switch on" onclick="this.classList.toggle('on')"></div>Missão com roleta always-on</div>
+                <div class="switch-wrap"><div class="switch on" onclick="this.classList.toggle('on')"></div>Giro extra por categoria premium</div>
+                <div class="switch-wrap"><div class="switch" onclick="this.classList.toggle('on')"></div>Urgência visual (contador regressivo)</div>
+                <div class="switch-wrap"><div class="switch on" onclick="this.classList.toggle('on')"></div>Notificação de progresso por push</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PREVIEW / CALCULADORA -->
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card" style="background:var(--vp);border-color:var(--vp)">
+              <div style="color:rgba(255,255,255,.6);font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:14px">PROJEÇÃO EM TEMPO REAL</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
+                <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px;text-align:center">
+                  <div style="font-size:24px;font-weight:900;color:white;font-family:'Nunito',sans-serif" id="calc-eng">22–28%</div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:700">TAXA DE ENGAJAMENTO</div>
+                </div>
+                <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px;text-align:center">
+                  <div style="font-size:24px;font-weight:900;color:white;font-family:'Nunito',sans-serif" id="calc-part">~11.200</div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:700">PARTICIPANTES</div>
+                </div>
+                <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px;text-align:center">
+                  <div style="font-size:24px;font-weight:900;color:#00E676;font-family:'Nunito',sans-serif" id="calc-receita">R$76k</div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:700">RECEITA INCREMENTAL</div>
+                </div>
+                <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px;text-align:center">
+                  <div style="font-size:24px;font-weight:900;color:#FDD835;font-family:'Nunito',sans-serif" id="calc-custo">R$18k</div>
+                  <div style="font-size:10px;color:rgba(255,255,255,.6);margin-top:4px;font-weight:700">CUSTO DA MISSÃO</div>
+                </div>
+              </div>
+              <div style="background:rgba(255,255,255,.15);border-radius:12px;padding:14px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="color:rgba(255,255,255,.7);font-size:12px">Resultado líquido estimado</div><div style="font-size:26px;font-weight:900;color:#00E676;font-family:'Nunito',sans-serif">+R$58k</div></div>
+                  <div style="text-align:right"><div style="color:rgba(255,255,255,.7);font-size:12px">ROI estimado</div><div style="font-size:26px;font-weight:900;color:#FDD835;font-family:'Nunito',sans-serif">4.2x</div></div>
+                </div>
+                <div style="margin-top:10px;height:6px;background:rgba(255,255,255,.1);border-radius:3px"><div style="width:80%;height:100%;background:#00E676;border-radius:3px"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,.5);margin-top:4px"><span>Custo</span><span>Receita incremental</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title" style="margin-bottom:12px">Preview da missão</div>
+              <div style="background:var(--vp-bg2);border-radius:14px;padding:16px;text-align:center;border:1px solid var(--vp-bg2)">
+                <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px">
+                  <div style="font-size:28px">🎯</div>
+                  <div style="text-align:left"><div style="font-size:14px;font-weight:800;color:var(--navy)">Compre 3x e ganhe VIBEs</div><div style="font-size:11px;color:var(--gray)">Válido por 30 dias</div></div>
+                </div>
+                <div style="display:flex;gap:6px;justify-content:center;margin-bottom:12px">
+                  <div style="width:28px;height:28px;border-radius:50%;background:var(--vp);display:flex;align-items:center;justify-content:center;color:white;font-size:12px;font-weight:800">1</div>
+                  <div style="width:28px;height:3px;background:var(--gray-bd);margin:auto"></div>
+                  <div style="width:28px;height:28px;border-radius:50%;background:var(--gray-bd);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:12px;font-weight:800">2</div>
+                  <div style="width:28px;height:3px;background:var(--gray-bd);margin:auto"></div>
+                  <div style="width:28px;height:28px;border-radius:50%;background:var(--gray-bd);display:flex;align-items:center;justify-content:center;color:var(--gray);font-size:12px;font-weight:800">3</div>
+                </div>
+                <div style="font-size:13px;font-weight:700;color:var(--vp);margin-bottom:4px">🎡 + 500 créditos Vibe + 1 giro da roleta</div>
+                <div style="font-size:11px;color:var(--gray)">Sorteio mensal de R$100k · +250 marcas parceiras</div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:14px" onclick="navTo('missions',document.querySelectorAll('.nav-item')[1])">Publicar esta missão</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ FINANCEIRO ═══ -->
+      <section id="sec-finance" class="page-section">
+        <div class="sec-label">Financeiro</div>
+        <div class="sec-title">Créditos, Contratos e Faturas</div>
+        <div class="sec-sub">Visão completa do seu investimento Vibe com extrato detalhado por utilização.</div>
+
+        <div class="g4" style="margin-bottom:20px">
+          <div class="stat-card"><div class="stat-val">R$22.800</div><div class="stat-lbl">Fatura atual (Maio/26)</div><div class="stat-delta" style="color:var(--amber)">⚠ Vence em 8 dias</div></div>
+          <div class="stat-card"><div class="stat-val">R$8.400</div><div class="stat-lbl">Créditos disponíveis</div><div class="stat-delta delta-up">↑ Adquirir mais</div></div>
+          <div class="stat-card"><div class="stat-val">R$168.240</div><div class="stat-lbl">Total pago em 2026</div><div class="stat-delta delta-up">ROI médio 4.1x</div></div>
+          <div class="stat-card"><div class="stat-val">Plano Pro</div><div class="stat-lbl">Contrato até Dez/26</div><div class="stat-delta" style="color:var(--vp)">Renovação em negociação</div></div>
+        </div>
+
+        <!-- CALENDAR FATURAS -->
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+            <div class="card-title">Calendário de faturas — 2026</div>
+            <button class="btn btn-sm btn-outline">Ver extratos</button>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-month paid"><div class="cm-name">Jan</div><div class="cm-val">R$24k</div></div>
+            <div class="cal-month paid"><div class="cm-name">Fev</div><div class="cm-val">R$22k</div></div>
+            <div class="cal-month paid"><div class="cm-name">Mar</div><div class="cm-val">R$28k</div></div>
+            <div class="cal-month paid"><div class="cm-name">Abr</div><div class="cm-val">R$26k</div></div>
+            <div class="cal-month" style="border-color:var(--amber);background:var(--amber-bg)"><div class="cm-name" style="color:#B45309">Mai</div><div class="cm-val" style="color:#B45309">R$22,8k</div></div>
+            <div class="cal-month"><div class="cm-name">Jun</div><div class="cm-val">—</div></div>
+            <div class="cal-month"><div class="cm-name">Jul</div><div class="cm-val">—</div></div>
+            <div class="cal-month"><div class="cm-name">Ago</div><div class="cm-val">—</div></div>
+            <div class="cal-month"><div class="cm-name">Set</div><div class="cm-val">—</div></div>
+            <div class="cal-month"><div class="cm-name">Out</div><div class="cm-val">—</div></div>
+            <div class="cal-month"><div class="cm-name">Nov</div><div class="cm-val">—</div></div>
+            <div class="cal-month"><div class="cm-name">Dez</div><div class="cm-val">—</div></div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:10px;font-size:11px;color:var(--gray)">
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:3px;background:var(--mint)"></div>Pago</div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:3px;background:var(--amber)"></div>Em aberto</div>
+            <div style="display:flex;align-items:center;gap:5px"><div style="width:10px;height:10px;border-radius:3px;background:var(--gray-bd)"></div>A vencer</div>
+          </div>
+        </div>
+
+        <!-- EXTRATO -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div class="card-title">Extrato de utilização — Maio/26</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-sm btn-ghost">⬇ PDF</button>
+              <button class="btn btn-sm btn-primary">Pagar fatura</button>
+            </div>
+          </div>
+          <table class="fin-table">
+            <thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Créditos</th><th>Valor R$</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>02/05</td><td>Missão "Compre 3x" — 8.234 participantes</td><td><span class="pill pill-vp">Missão</span></td><td>4.117.000</td><td>R$12.350</td><td><span class="status-badge status-open">Em aberto</span></td></tr>
+              <tr><td>05/05</td><td>Oferta Uber — 1.203 resgates</td><td><span class="pill pill-teal">Oferta</span></td><td>—</td><td>R$5.814</td><td><span class="status-badge status-open">Em aberto</span></td></tr>
+              <tr><td>08/05</td><td>Missão Reativação — 1.722 participantes</td><td><span class="pill pill-vp">Missão</span></td><td>861.000</td><td>R$2.583</td><td><span class="status-badge status-open">Em aberto</span></td></tr>
+              <tr><td>10/05</td><td>Oferta iFood — 876 resgates</td><td><span class="pill pill-teal">Oferta</span></td><td>—</td><td>R$1.051</td><td><span class="status-badge status-open">Em aberto</span></td></tr>
+              <tr><td>15/05</td><td>Taxa de plataforma Pro (mensal)</td><td><span class="pill pill-sky">Plataforma</span></td><td>—</td><td>R$1.002</td><td><span class="status-badge status-open">Em aberto</span></td></tr>
+              <tr style="font-weight:800;background:var(--gray-bg)"><td colspan="4" style="text-align:right;padding-right:20px">Total fatura Maio/26:</td><td>R$22.800</td><td><span class="status-badge status-open">Em aberto</span></td></tr>
+            </tbody>
+          </table>
+          <div style="margin-top:16px;padding:16px;background:var(--vp-bg);border-radius:14px;border:1px solid var(--vp-bg2)">
+            <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:6px">Resumo do investimento</div>
+            <div style="display:flex;gap:24px;flex-wrap:wrap">
+              <div><div style="font-size:12px;color:var(--gray)">Total investido Maio</div><div style="font-size:18px;font-weight:900;color:var(--vp);font-family:'Nunito',sans-serif">R$22.800</div></div>
+              <div><div style="font-size:12px;color:var(--gray)">Uplift gerado</div><div style="font-size:18px;font-weight:900;color:var(--mint);font-family:'Nunito',sans-serif">R$89.200</div></div>
+              <div><div style="font-size:12px;color:var(--gray)">ROI do mês</div><div style="font-size:18px;font-weight:900;color:var(--amber);font-family:'Nunito',sans-serif">3.9x</div></div>
+              <div><div style="font-size:12px;color:var(--gray)">Resultado líquido</div><div style="font-size:18px;font-weight:900;color:var(--navy);font-family:'Nunito',sans-serif">+R$66.400</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ═══ CHAT ═══ -->
+      <section id="sec-chat" class="page-section">
+        <div class="sec-label">Atendimento</div>
+        <div class="sec-title">Fale com o time Vibe</div>
+        <div class="sec-sub">Chat direto com seu CS dedicado e IA para dúvidas rápidas. Tempo médio de resposta: 3 minutos.</div>
+        <div class="g2">
+          <div class="chat-wrap">
+            <div class="chat-header">
+              <div class="chat-avatar">CS</div>
+              <div>
+                <div class="chat-name">Mariana · CS Vibe</div>
+                <div class="chat-status">Online agora</div>
+              </div>
+              <div style="margin-left:auto;font-size:11px;color:rgba(255,255,255,.6)">Seu CS dedicado</div>
+            </div>
+            <div class="chat-messages" id="chat-msgs">
+              <div class="msg msg-bot">Olá! Sou a Mariana, sua CS dedicada aqui na Vibe. Como posso te ajudar hoje? 😊<div class="msg-time">09:14</div></div>
+              <div class="msg msg-bot">Vi que sua missão "Compre 3x" está com 68% de conclusão. Tudo certo por aí?<div class="msg-time">09:14</div></div>
+            </div>
+            <div class="chat-input-area">
+              <input class="chat-input" id="chat-in" placeholder="Mensagem para a Mariana..." onkeydown="if(event.key==='Enter')sendMsg()">
+              <button class="btn-send" onclick="sendMsg()"><svg width="16" height="16" viewBox="0 0 20 20" fill="white"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg></button>
+            </div>
+          </div>
+          <div class="chat-wrap">
+            <div class="chat-header" style="background:var(--navy2)">
+              <div class="chat-avatar" style="background:var(--teal)">IA</div>
+              <div>
+                <div class="chat-name">IA Vibe · Respostas rápidas</div>
+                <div class="chat-status" style="color:rgba(255,255,255,.6);display:flex;align-items:center;gap:4px"><span style="width:6px;height:6px;border-radius:50%;background:var(--teal);display:inline-block"></span>Sempre disponível</div>
+              </div>
+            </div>
+            <div class="chat-messages" id="bot-msgs">
+              <div class="msg msg-bot">Olá! Sou a IA Vibe. Posso responder dúvidas sobre missões, créditos, ofertas e configurações. O que você precisa saber?<div class="msg-time">agora</div></div>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:4px">
+                <button class="btn btn-sm btn-ghost" style="text-align:left;justify-content:flex-start;border-radius:10px;padding:8px 12px" onclick="botAnswer('Como calcular o Uplift?')">Como calcular o Uplift?</button>
+                <button class="btn btn-sm btn-ghost" style="text-align:left;justify-content:flex-start;border-radius:10px;padding:8px 12px" onclick="botAnswer('Quantos créditos devo dar na missão?')">Quantos créditos devo dar na missão?</button>
+                <button class="btn btn-sm btn-ghost" style="text-align:left;justify-content:flex-start;border-radius:10px;padding:8px 12px" onclick="botAnswer('Como funciona a roleta?')">Como funciona a roleta?</button>
+                <button class="btn btn-sm btn-ghost" style="text-align:left;justify-content:flex-start;border-radius:10px;padding:8px 12px" onclick="botAnswer('Quando recebo o relatório de resultados?')">Quando recebo o relatório de resultados?</button>
+              </div>
+            </div>
+            <div class="chat-input-area">
+              <input class="chat-input" id="bot-in" placeholder="Perguntar para a IA Vibe..." onkeydown="if(event.key==='Enter')botAnswer(this.value)">
+              <button class="btn-send" style="background:var(--teal)" onclick="botAnswer(document.getElementById('bot-in').value)"><svg width="16" height="16" viewBox="0 0 20 20" fill="white"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /content -->
+  </main>
+</div><!-- /app -->
+
+<script>
+const titles={'home':'Dashboard — Visão geral','missions':'Criador de Missão com IA','offers':'Ofertas &amp; Análise da Base','config':'Configurar Missão','finance':'Financeiro','chat':'Atendimento'};
+
+function doLogin(){
+  document.getElementById('login-screen').style.display='none';
+  document.getElementById('app').style.display='flex';
+}
+function doLogout(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('login-screen').style.display='flex';
+}
+
+function navTo(id,el){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  if(el)el.classList.add('active');
+  document.getElementById('topbar-title').innerHTML=titles[id]||'';
+  window.scrollTo(0,0);
+}
+
+function switchTab(btn,panelId){
+  const wrap=btn.closest('.card,.page-section');
+  wrap.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  wrap.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+function wizardNext(step){
+  for(let i=1;i<=4;i++){
+    document.getElementById('wp'+i).classList.toggle('active',i===step);
+    const ws=document.getElementById('ws'+i);
+    ws.classList.toggle('active',i===step);
+    ws.classList.toggle('done',i<step);
+  }
+}
+
+function runAnalysis(){
+  setTimeout(()=>{
+    document.getElementById('analysis-loading').style.display='none';
+    document.getElementById('analysis-result').style.display='block';
+  },2800);
+}
+
+function handleFiles(files){
+  const list=document.getElementById('file-list');
+  list.innerHTML='';
+  for(const f of files){
+    const div=document.createElement('div');
+    div.style.cssText='display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--vp-bg);border-radius:8px;font-size:12px;font-weight:600;color:var(--navy)';
+    div.innerHTML=`<span style="color:var(--vp)">📄</span>${f.name} <span style="color:var(--gray);font-weight:400;margin-left:auto">${(f.size/1024).toFixed(0)} KB</span>`;
+    list.appendChild(div);
+  }
+}
+
+function updateCalcs(){
+  // Simulate dynamic calc
+  const credits=parseInt(document.getElementById('credits-slider').value)||500;
+  const factor=credits/500;
+  document.getElementById('calc-eng').textContent=Math.round(22*factor)+'–'+Math.round(28*factor)+'%';
+  document.getElementById('calc-custo').textContent='R$'+Math.round(18*factor)+'k';
+  document.getElementById('calc-receita').textContent='R$'+Math.round(76*Math.min(factor,1.5))+'k';
+  document.getElementById('calc-part').textContent='~'+Math.round(11200*Math.min(factor,1.2));
+}
+
+// CHAT
+function sendMsg(){
+  const inp=document.getElementById('chat-in');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  const msgs=document.getElementById('chat-msgs');
+  const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  msgs.innerHTML+=`<div class="msg msg-user">${txt}<div class="msg-time">${now}</div></div>`;
+  inp.value='';
+  msgs.scrollTop=msgs.scrollHeight;
+  setTimeout(()=>{
+    msgs.innerHTML+=`<div class="msg msg-bot">Entendido! Estou verificando as informações da sua conta e já te retorno com mais detalhes. Normalmente respondemos em até 3 minutos. 😊<div class="msg-time">${now}</div></div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },1200);
+}
+
+const botAnswers={
+  'Como calcular o Uplift?':'O Uplift em R$ é calculado assim: [Receita média do grupo tratado − Receita média do grupo controle] × Número de consumidores engajados. Você recebe esses dados no relatório mensal até o dia 10.',
+  'Quantos créditos devo dar na missão?':'Recomendamos entre 300–800 créditos para missões de frequência. Quanto maior o esforço pedido ao consumidor, maior deve ser a recompensa. Use o slider de configuração para ver como isso impacta o ROI.',
+  'Como funciona a roleta?':'A cada resgate de oferta, o consumidor gira a roleta automática e pode ganhar créditos extras, prêmios de marcas parceiras e participa do sorteio mensal de R$100k. Isso aumenta o valor percebido do programa em até 2.3x.',
+  'Quando recebo o relatório de resultados?':'O relatório mensal de Uplift chega até o dia 10 de cada mês, referente ao mês anterior. Você também tem acesso ao dashboard em tempo real aqui no portal.'
+};
+
+function botAnswer(q){
+  if(!q||!q.trim())return;
+  const msgs=document.getElementById('bot-msgs');
+  const now=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+  msgs.innerHTML+=`<div class="msg msg-user">${q}<div class="msg-time">${now}</div></div>`;
+  document.getElementById('bot-in').value='';
+  const ans=botAnswers[q]||'Boa pergunta! Para essa questão específica, vou direcionar para sua CS Mariana que pode te dar uma resposta mais personalizada. Você também pode usar o chat ao lado para falar diretamente com ela.';
+  setTimeout(()=>{
+    msgs.innerHTML+=`<div class="msg msg-bot">${ans}<div class="msg-time">${now}</div></div>`;
+    msgs.scrollTop=msgs.scrollHeight;
+  },900);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+</script>
+</body>
+</html>
